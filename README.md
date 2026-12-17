@@ -82,7 +82,7 @@ It runs the 6 unseen incidents twice (memory OFF, memory ON) and a grader model 
 Read this with care:
 - Six incidents is a small sample, it is one run, and the model is not deterministic. Treat it as a demonstration, not a statistic. Run `python benchmark.py` to get your own numbers.
 - The grader is a model too. `results.json` keeps every answer so you can check its verdicts yourself.
-- The "fix that worked" count includes the genuinely new case (the model guessed rollback correctly with or without memory), so on the five recurrences it is 0 / 5 vs 4 / 5.
+- The "fix that worked" count includes the genuinely new case (the model guessed rollback correctly with or without memory), so on the five recurrences it is 0 / 5 vs 3 / 5.
 - The first version of this benchmark put the cause in the logs ("certificate has expired"), and the model scored 6 / 6 without any memory. That test could not show anything, so I made the alerts symptom-only. I changed the cases once, after seeing that result, and the numbers above are from the changed cases.
 - Where memory ON still missed (NEW-1), Hindsight returned a similar incident (INC-176, a connection pool problem) instead of the exact match (INC-131). Retrieval is not perfect.
 - When memory is ON, triage uses both `recall` (loose facts) and `reflect` (a short briefing written by searching the whole bank). In a retrieval check, `recall` alone left the right incident out of the top 12 facts for 2 of the 5 symptom-only alerts. I did not run a benchmark with `recall` only, so I cannot say how much `reflect` adds.
